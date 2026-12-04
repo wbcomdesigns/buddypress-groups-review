@@ -125,9 +125,14 @@ $nonce             = wp_create_nonce( 'bgr_group_criteria_nonce' );
 					<p class="description"><?php esc_html_e( 'These criteria are no longer active but may have historical reviews.', 'bp-group-reviews' ); ?></p>
 					<ul>
 						<?php foreach ( $archived as $arch ) : ?>
-							<li>
-								<span class="bgr-criteria-name"><?php echo esc_html( $arch['name'] ); ?></span>
-								<span class="bgr-criteria-badge bgr-badge-archived"><?php esc_html_e( 'Archived', 'bp-group-reviews' ); ?></span>
+							<li data-name="<?php echo esc_attr( $arch['name'] ); ?>">
+								<span>
+									<span class="bgr-criteria-name"><?php echo esc_html( $arch['name'] ); ?></span>
+									<span class="bgr-criteria-badge bgr-badge-archived"><?php esc_html_e( 'Archived', 'bp-group-reviews' ); ?></span>
+								</span>
+								<button type="button" class="bgr-unarchive-custom-criteria button-link" data-name="<?php echo esc_attr( $arch['name'] ); ?>">
+									<?php esc_html_e( 'Unarchive', 'bp-group-reviews' ); ?>
+								</button>
 							</li>
 						<?php endforeach; ?>
 						<?php foreach ( $settings['archived_criteria'] as $name => $info ) : ?>

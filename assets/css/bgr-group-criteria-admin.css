@@ -171,9 +171,21 @@ html[data-bx-mode="dark"],
 	margin-top: 0;
 }
 
-.bgr-archived-criteria ul {
+#bgr-group-criteria-settings .bgr-archived-criteria ul {
 	margin: 10px 0 0;
-	padding-inline-start: 20px;
+	padding: 0;
+	list-style: none;
+}
+
+#bgr-group-criteria-settings .bgr-archived-criteria li {
+	display: flex;
+	flex-wrap: wrap;
+	align-items: center;
+	justify-content: space-between;
+	gap: 8px;
+	margin: 0 0 5px;
+	padding: 10px;
+	list-style: none;
 }
 
 .bgr-criteria-actions {

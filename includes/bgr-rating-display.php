@@ -79,7 +79,7 @@ if ( ! class_exists( 'BGR_Rating_Display' ) ) {
 					}
 				}
 			}
-			$this->bp_group_review_display_star_rating( $review_rating_fields, $review_ratings );
+			$this->bp_group_review_display_star_rating( $review_rating_fields, $review_ratings, $post_id );
 		}
 
 		/**
@@ -90,12 +90,14 @@ if ( ! class_exists( 'BGR_Rating_Display' ) ) {
 		 *
 		 *  @since   1.0.0
 		 *  @since   3.7.0 Updated to display all review criteria regardless of current active status.
+		 *  @since   3.9.3 A criterion is "legacy" only when the review's group no longer uses it.
 		 *  @author  Wbcom Designs
 		 *
 		 * @param array $review_rating_fields Review rating fields (global or group-level active criteria).
 		 * @param array $review_ratings Review rating data from post meta.
+		 * @param int   $post_id Review ID, used to find the review's group.
 		 */
-		public function bp_group_review_display_star_rating( $review_rating_fields, $review_ratings ) {
+		public function bp_group_review_display_star_rating( $review_rating_fields, $review_ratings, $post_id = 0 ) {
 			// Ensure $review_ratings[0] is an array.
 			if ( empty( $review_ratings[0] ) || ! is_array( $review_ratings[0] ) ) {
 				return;
@@ -103,9 +105,12 @@ if ( ! class_exists( 'BGR_Rating_Display' ) ) {
 
 			$actual_review_ratings = $review_ratings[0];
 
-			// Get currently active criteria for comparison (to identify archived ones).
+			// Criteria the review's group uses now (its own custom set, or the site set it inherits).
 			global $bgr;
-			$active_criteria = ! empty( $bgr['active_rating_fields'] ) ? $bgr['active_rating_fields'] : array();
+			$group_id        = $post_id ? absint( get_post_meta( $post_id, 'linked_group', true ) ) : 0;
+			$active_criteria = $group_id
+				? bgr_get_effective_criteria( $group_id )
+				: ( ! empty( $bgr['active_rating_fields'] ) ? $bgr['active_rating_fields'] : array() );
 
 			// Display all criteria that the review actually has.
 			foreach ( $actual_review_ratings as $review_field => $rating_value ) {

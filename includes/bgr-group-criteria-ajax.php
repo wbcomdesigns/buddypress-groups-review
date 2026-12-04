@@ -152,6 +152,42 @@ function bgr_ajax_archive_custom_criteria() {
 add_action( 'wp_ajax_bgr_archive_custom_criteria', 'bgr_ajax_archive_custom_criteria' );
 
 /**
+ * AJAX: Restore an archived custom criterion.
+ *
+ * @since 3.9.3
+ */
+function bgr_ajax_unarchive_custom_criteria() {
+	if ( ! isset( $_POST['nonce'] ) || ! wp_verify_nonce( sanitize_text_field( wp_unslash( $_POST['nonce'] ) ), 'bgr_group_criteria_nonce' ) ) {
+		wp_send_json_error( array( 'message' => __( 'Security check failed.', 'bp-group-reviews' ) ) );
+	}
+
+	$group_id = isset( $_POST['group_id'] ) ? absint( $_POST['group_id'] ) : 0;
+	$name     = isset( $_POST['criteria_name'] ) ? sanitize_text_field( wp_unslash( $_POST['criteria_name'] ) ) : '';
+
+	if ( ! $group_id || empty( $name ) ) {
+		wp_send_json_error( array( 'message' => __( 'Invalid group ID or criteria name.', 'bp-group-reviews' ) ) );
+	}
+
+	if ( ! bgr_user_can_manage_group_criteria( $group_id ) ) {
+		wp_send_json_error( array( 'message' => __( 'You do not have permission to manage this group.', 'bp-group-reviews' ) ) );
+	}
+
+	$criteria = bgr_group_criteria();
+
+	if ( $criteria->unarchive_custom_criteria( $group_id, $name ) ) {
+		wp_send_json_success(
+			array(
+				'message'  => __( 'Criterion restored.', 'bp-group-reviews' ),
+				'criteria' => $criteria->get_effective_criteria( $group_id ),
+			)
+		);
+	}
+
+	wp_send_json_error( array( 'message' => __( 'Failed to restore criterion.', 'bp-group-reviews' ) ) );
+}
+add_action( 'wp_ajax_bgr_unarchive_custom_criteria', 'bgr_ajax_unarchive_custom_criteria' );
+
+/**
  * AJAX: Delete custom criterion.
  *
  * @since 3.7.0

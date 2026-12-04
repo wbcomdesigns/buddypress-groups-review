@@ -322,7 +322,7 @@ if ( ! class_exists( 'BGR_Custom_Hooks' ) ) {
 			}
 
 			$current_group_id = absint( bp_get_group_id() );
-			if ( bgr_is_group_excluded( $current_group_id ) || ! bgr_can_view_group_reviews( $current_group_id ) ) {
+			if ( ! bgr_can_view_group_reviews( $current_group_id ) ) {
 				return;
 			}
 
@@ -362,7 +362,7 @@ if ( ! class_exists( 'BGR_Custom_Hooks' ) ) {
 			}
 
 			$current_group_id = absint( bp_get_group_id() );
-			if ( bgr_is_group_excluded( $current_group_id ) || ! bgr_can_view_group_reviews( $current_group_id ) ) {
+			if ( ! bgr_can_view_group_reviews( $current_group_id ) ) {
 				return;
 			}
 

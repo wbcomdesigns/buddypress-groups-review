@@ -215,6 +215,14 @@
       "source": "includes/bgr-group-criteria-ajax.php:152"
     },
     {
+      "action": "bgr_unarchive_custom_criteria",
+      "handler": "bgr_ajax_unarchive_custom_criteria",
+      "nonce": "bgr_group_criteria_nonce",
+      "capability": "manage context",
+      "purpose": "Restore an archived custom criterion to the group's active criteria.",
+      "source": "includes/bgr-group-criteria-ajax.php:188"
+    },
+    {
       "action": "bgr_delete_custom_criteria",
       "handler": "bgr_ajax_delete_custom_criteria",
       "nonce": "bgr_group_criteria_nonce",
