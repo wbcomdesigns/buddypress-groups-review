@@ -3,7 +3,7 @@ Contributors: wbcomdesigns, vapvarun
 Tags: buddypress, groups, reviews, ratings, community
 Requires at least: 6.5
 Tested up to: 7.1
-Stable tag: 3.9.2
+Stable tag: 3.9.3
 Requires PHP: 8.0
 License: GPLv2 or later
 License URI: https://www.gnu.org/licenses/gpl-2.0.html
@@ -107,9 +107,9 @@ Our dedicated support team is ready to help you get the most out of this plugin.
 * Styled for the BuddyX and Reign themes, including their dark mode
 * Youzify: the average rating and review button appear in the Youzify group header
 
-= What's New in 3.9.2 =
+= What's New in 3.9.3 =
 
-Star colour, CSV export and theme layout fixes. Group Reviews no longer recolours BuddyPress Member Reviews stars, the CSV export can no longer carry spreadsheet formulas, and the rating row, criteria options and form colours are corrected on Reign and BuddyX. See the changelog for the full list.
+Group criteria and excluded-group fixes. Archived custom criteria can be brought back, groups with their own criteria no longer show them as legacy on reviews, and groups excluded from reviews keep their reviews out of every listing. See the changelog for the full list.
 
 == More from Wbcom Designs ==
 
@@ -134,7 +134,7 @@ Group Reviews helps members pick the right group. These Wbcom Designs products f
 = Manual Installation =
 
 1. Download the plugin ZIP file
-2. Upload the entire "buddypress-groups-review" folder to the /wp-content/plugins/ directory, or use Plugins > Add New > Upload Plugin
+2. Upload the entire "review-buddypress-groups" folder to the /wp-content/plugins/ directory, or use Plugins > Add New > Upload Plugin
 3. Activate the plugin through the 'Plugins' menu in WordPress
 4. Configure settings at WB Plugins > Group Reviews
 
@@ -245,6 +245,17 @@ We'd like you to use [Wbcom Designs](https://wbcomdesigns.com/contact/) for all 
 5. Admin Criteria manager - add, reorder, and enable rating criteria.
 
 == Changelog ==
+
+= 3.9.3 - December 2026 =
+
+Group criteria and excluded-group fixes.
+
+* New      - Archived custom criteria can be unarchived from the group's review criteria settings.
+* Fix      - A published review marks a criterion as legacy only when its group no longer uses it, so groups with their own criteria show them normally.
+* Fix      - The archived criteria list no longer shows a list bullet outside its box.
+* Fix      - Groups excluded from reviews no longer show their reviews through the rating filter, the REST group data or the widgets.
+* Fix      - On BuddyBoss at phone width, the group header Add Review button no longer overlaps the rating summary.
+* Compat   - The download now installs into the same review-buddypress-groups folder as WordPress.org, and a second copy in another folder is skipped instead of stopping the site with an error.
 
 = 3.9.2 - November 2026 =
 

@@ -3,8 +3,8 @@
   "plugin": {
     "slug": "buddypress-groups-review",
     "name": "Wbcom Designs - BuddyPress Group Reviews",
-    "version": "3.9.2",
-    "version_note": "Release 3.9.2: plugin header (review-bp-grps.php:18), BGR_PLUGIN_VERSION (review-bp-grps.php:59), readme Stable tag and package.json all read 3.9.2. Support floors: Requires at least 6.5, Requires PHP 8.0 (since 3.9.0).",
+    "version": "3.9.3",
+    "version_note": "Release 3.9.3: plugin header (review-bp-grps.php:18), BGR_PLUGIN_VERSION (review-bp-grps.php:67), readme Stable tag and package.json all read 3.9.3. Support floors: Requires at least 6.5, Requires PHP 8.0 (since 3.9.0).",
     "namespace": "global functions (bp_group_review_*, bgr_*) + classes BGR_*",
     "main_file": "review-bp-grps.php",
     "text_domain": "bp-group-reviews",
