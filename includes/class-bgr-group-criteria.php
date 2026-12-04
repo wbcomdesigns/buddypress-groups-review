@@ -357,6 +357,39 @@ class BGR_Group_Criteria {
 	}
 
 	/**
+	 * Restore an archived custom criterion to the group's active criteria.
+	 *
+	 * @since 3.9.3
+	 * @param int    $group_id The group ID.
+	 * @param string $name     The criterion name.
+	 * @return bool True on success.
+	 */
+	public function unarchive_custom_criteria( $group_id, $name ) {
+		if ( ! $group_id || empty( $name ) ) {
+			return false;
+		}
+
+		$settings = $this->get_group_settings( $group_id );
+
+		$found = false;
+		foreach ( $settings['custom_criteria'] as $key => $criterion ) {
+			if ( $criterion['name'] === $name && empty( $criterion['active'] ) ) {
+				$settings['custom_criteria'][ $key ]['active'] = true;
+				$found = true;
+				break;
+			}
+		}
+
+		if ( ! $found ) {
+			return false;
+		}
+
+		unset( $settings['archived_criteria'][ $name ] );
+
+		return (bool) $this->save_group_settings( $group_id, $settings );
+	}
+
+	/**
 	 * Delete a custom criterion (hard delete if no reviews use it).
 	 *
 	 * @since 3.7.0

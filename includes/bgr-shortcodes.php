@@ -102,7 +102,7 @@ if ( ! class_exists( 'BGR_Shortcodes' ) ) {
 
 					$bp_template_option = bp_get_option( '_bp_theme_package_id' );
 					if ( 'nouveau' === $bp_template_option ) {
-						$output .= '<div id="message" class="info bp-feedback bp-messages bp-template-notice">';
+						$output .= '<div class="bp-feedback bp-messages info">';
 						$output .= '<span class="bp-icon" aria-hidden="true"></span>';
 					} else {
 						$output .= '<div id="message" class="info">';

@@ -65,6 +65,12 @@
 				self.archiveCustomCriteria(name);
 			});
 
+			// Unarchive custom criteria
+			$(document).on('click', '.bgr-unarchive-custom-criteria', function(e) {
+				e.preventDefault();
+				self.unarchiveCustomCriteria($(this).data('name'));
+			});
+
 			// Toggle global criteria checkbox
 			$('input[name="bgr_enabled_global[]"]').on('change', function() {
 				self.updatePreview();
@@ -150,12 +156,7 @@
 				},
 				success: function(response) {
 					if (response.success) {
-						// Add to the list
-						var html = '<div class="bgr-custom-criteria-item" data-name="' + self.escapeHtml(name) + '">' +
-							'<span class="bgr-criteria-name">' + self.escapeHtml(name) + '</span>' +
-							'<button type="button" class="bgr-archive-custom-criteria button-link" data-name="' + self.escapeHtml(name) + '">' + __('Archive', 'bp-group-reviews') + '</button>' +
-							'</div>';
-						$('#bgr-custom-criteria-list').append(html);
+						self.appendCustomItem(name);
 						$('#bgr-new-criteria-name').val('');
 						self.updatePreviewFromResponse(response.data.criteria);
 						self.setStatus(response.data.message, 'success');
@@ -211,6 +212,50 @@
 						self.notify(__('Network error. Please try again.', 'bp-group-reviews'), 'error');
 					}
 				});
+			});
+		},
+
+		appendCustomItem: function(name) {
+			var safe = this.escapeHtml(name);
+			$('#bgr-custom-criteria-list').append(
+				'<div class="bgr-custom-criteria-item" data-name="' + safe + '">' +
+				'<span class="bgr-criteria-name">' + safe + '</span>' +
+				'<button type="button" class="bgr-archive-custom-criteria button-link" data-name="' + safe + '">' + __('Archive', 'bp-group-reviews') + '</button>' +
+				'</div>'
+			);
+		},
+
+		unarchiveCustomCriteria: function(name) {
+			var self = this;
+
+			$.ajax({
+				url: ajaxurl,
+				type: 'POST',
+				data: {
+					action: 'bgr_unarchive_custom_criteria',
+					nonce: self.nonce,
+					group_id: self.groupId,
+					criteria_name: name
+				},
+				success: function(response) {
+					if (response.success) {
+						var $box = $('.bgr-archived-criteria');
+						$box.find('li').filter(function() {
+							return $(this).data('name') === name;
+						}).remove();
+						if (!$box.find('li').length) {
+							$box.remove();
+						}
+						self.appendCustomItem(name);
+						self.updatePreviewFromResponse(response.data.criteria);
+						self.setStatus(response.data.message, 'success');
+					} else {
+						self.notify((response.data && response.data.message) || __('Error restoring criteria.', 'bp-group-reviews'), 'error');
+					}
+				},
+				error: function() {
+					self.notify(__('Network error. Please try again.', 'bp-group-reviews'), 'error');
+				}
 			});
 		},
 

@@ -200,10 +200,12 @@ add_action( 'wp_enqueue_scripts', 'bp_group_review_remove_add_review_tab' );
  *
  * Public groups: everyone. Private and hidden groups: members and site
  * moderators only - the same rule BuddyPress applies to the group's member
- * list and member count. Every surface that shows reviews or ratings (REST,
- * group header, directory, schema, widgets) must check this.
+ * list and member count. Groups excluded from reviews show nothing to anyone.
+ * Every surface that shows reviews or ratings (REST, group header, directory,
+ * schema, widgets, the ratings filter) must check this.
  *
  * @since 3.9.1
+ * @since 3.9.3 Excluded groups return false.
  *
  * @param BP_Groups_Group|int $group Group object or ID.
  * @return bool
@@ -212,7 +214,7 @@ function bgr_can_view_group_reviews( $group ) {
 	if ( ! $group instanceof BP_Groups_Group ) {
 		$group = groups_get_group( absint( $group ) );
 	}
-	if ( empty( $group->id ) ) {
+	if ( empty( $group->id ) || bgr_is_group_excluded( $group->id ) ) {
 		return false;
 	}
 

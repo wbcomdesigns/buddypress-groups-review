@@ -10,7 +10,7 @@ The **Criteria** tab holds the list every group uses by default. Add, rename, re
 
 ## Group-level criteria
 
-With **Group-Level Criteria** on (General tab), a group admin can pick the site-wide criteria that apply to their group and add custom ones. Open the group, click **Manage**, then **Review Criteria**. Archiving a custom criterion keeps the ratings already given.
+With **Group-Level Criteria** on (General tab), a group admin can pick the site-wide criteria that apply to their group and add custom ones. Open the group, click **Manage**, then **Review Criteria**. Archiving a custom criterion keeps the ratings already given, and **Unarchive** restores it. On published reviews, a rating for a criterion the group no longer uses is marked *(legacy)*.
 
 ## Where the score appears
 

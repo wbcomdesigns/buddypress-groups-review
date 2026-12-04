@@ -231,7 +231,7 @@ if ( $sort_by_rating ) {
 					$bp_template_option = bp_get_option( '_bp_theme_package_id' );
 					if ( 'nouveau' === $bp_template_option ) {
 						?>
-					<div id="message" class="info bp-feedback bp-messages bp-template-notice">
+					<div class="bp-feedback bp-messages info">
 						<span class="bp-icon" aria-hidden="true"></span>
 					<?php } else { ?>
 						<div id="message" class="info">

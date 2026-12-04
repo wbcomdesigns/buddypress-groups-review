@@ -409,7 +409,8 @@ div#add-review-groupbutton {
     margin: 0;
 }
 
-.buddyboss-theme div#item-header-cover-image.bb-enable-cover-img .group-button#add-review-groupbutton {
+/* Body-scoped (BuddyPress adds single-item + groups to body) so it outranks the BuddyX offset rule above. */
+.buddyboss-theme.single-item.groups #cover-image-container div#item-header-cover-image.bb-enable-cover-img .group-button#add-review-groupbutton {
     top: auto;
     left: auto;
     margin: 0;
@@ -515,7 +516,7 @@ div#add-review-groupbutton {
         margin-bottom: 15px;
     }
 
-    .buddyboss-theme div#item-header-cover-image.bb-enable-cover-img .group-button#add-review-groupbutton {
+    .buddyboss-theme.single-item.groups #cover-image-container div#item-header-cover-image.bb-enable-cover-img .group-button#add-review-groupbutton {
         margin-top: 0;
     }
 }
