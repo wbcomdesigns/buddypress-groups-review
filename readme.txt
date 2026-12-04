@@ -255,6 +255,7 @@ Group criteria and excluded-group fixes.
 * Fix      - The archived criteria list no longer shows a list bullet outside its box.
 * Fix      - Groups excluded from reviews no longer show their reviews through the rating filter, the REST group data or the widgets.
 * Fix      - On BuddyBoss at phone width, the group header Add Review button no longer overlaps the rating summary.
+* Fix      - Review notices such as "No review found yet." show one icon instead of two on the BuddyPress Nouveau template.
 * Compat   - The download now installs into the same review-buddypress-groups folder as WordPress.org, and a second copy in another folder is skipped instead of stopping the site with an error.
 
 = 3.9.2 - November 2026 =
