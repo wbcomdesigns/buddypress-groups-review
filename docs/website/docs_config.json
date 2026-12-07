@@ -1,0 +1,150 @@
+{
+  "product": "BuddyPress Group Reviews",
+  "productType": "plugin",
+  "shortId": "bpgr",
+  "plugin": {
+    "name": "BuddyPress Group Reviews",
+    "slug": "buddypress-group-reviews",
+    "short_id": "bpgr"
+  },
+  "sections": [
+    {
+      "slug": "getting-started",
+      "title": "Getting Started",
+      "name": "Getting Started",
+      "folder": "getting-started",
+      "pages": [
+        {
+          "slug": "installation"
+        },
+        {
+          "slug": "admin-screen-tour"
+        }
+      ],
+      "description": "Install the plugin and find your way around the admin screens."
+    },
+    {
+      "slug": "features",
+      "title": "Features",
+      "name": "Features",
+      "folder": "features",
+      "pages": [
+        {
+          "slug": "overview"
+        },
+        {
+          "slug": "ratings-and-criteria"
+        },
+        {
+          "slug": "moderation"
+        },
+        {
+          "slug": "notifications-and-activity"
+        }
+      ],
+      "description": "Ratings, criteria, moderation and notifications explained."
+    },
+    {
+      "slug": "how-to",
+      "title": "How-To Guides",
+      "name": "How-To Guides",
+      "folder": "how-to",
+      "pages": [
+        {
+          "slug": "set-up-rating-criteria"
+        },
+        {
+          "slug": "set-group-level-criteria"
+        },
+        {
+          "slug": "require-approval-for-reviews"
+        },
+        {
+          "slug": "exclude-groups-from-reviews"
+        },
+        {
+          "slug": "control-review-emails"
+        },
+        {
+          "slug": "change-labels-and-star-color"
+        },
+        {
+          "slug": "show-top-rated-groups"
+        }
+      ],
+      "description": "Step-by-step recipes for the most common setups."
+    },
+    {
+      "slug": "usage",
+      "title": "Usage",
+      "name": "Usage",
+      "folder": "usage",
+      "pages": [
+        {
+          "slug": "member-guide"
+        },
+        {
+          "slug": "group-admin-guide"
+        },
+        {
+          "slug": "settings-reference"
+        }
+      ],
+      "description": "Guides for members, group admins and every setting."
+    },
+    {
+      "slug": "shortcodes",
+      "title": "Shortcodes and Widgets",
+      "name": "Shortcodes and Widgets",
+      "folder": "shortcodes",
+      "pages": [
+        {
+          "slug": "shortcodes-and-widgets"
+        }
+      ],
+      "description": "Shortcodes and widgets that show reviews and ratings anywhere."
+    },
+    {
+      "slug": "developer-guide",
+      "title": "Developer Guide",
+      "name": "Developer Guide",
+      "folder": "developer-guide",
+      "pages": [
+        {
+          "slug": "hooks-and-filters"
+        },
+        {
+          "slug": "rest-api"
+        },
+        {
+          "slug": "member-reviews-compatibility"
+        }
+      ],
+      "description": "Hooks, filters, REST API and compatibility notes."
+    },
+    {
+      "slug": "faq",
+      "title": "FAQ",
+      "name": "FAQ",
+      "folder": "faq",
+      "pages": [
+        {
+          "slug": "faqs"
+        }
+      ],
+      "description": "Short answers to the questions asked most often."
+    },
+    {
+      "slug": "troubleshooting",
+      "title": "Troubleshooting",
+      "name": "Troubleshooting",
+      "folder": "troubleshooting",
+      "pages": [
+        {
+          "slug": "troubleshooting"
+        }
+      ],
+      "description": "Fixes for the problems site owners hit most often."
+    }
+  ]
+}
