@@ -43,3 +43,4 @@ build
 
 # Build artifacts (zips are release outputs, not source).
 dist/
+!docs/website/docs_config.json
